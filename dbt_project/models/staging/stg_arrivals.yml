@@ -1,0 +1,48 @@
+version: 2
+
+models:
+  - name: stg_arrivals
+    description: >
+      Staging model for Denver airport arrivals data. 
+      Cleans and standardizes raw flight arrival records.
+
+    columns:
+      - name: arrival_id
+        description: "Unique identifier for each arrival record (surrogate key)."
+        tests:
+          - not_null
+          - unique
+
+      - name: carrier_code
+        description: "Two-letter airline carrier code (e.g., DL for Delta)."
+        tests:
+          - not_null
+
+      - name: flight_date
+        description: "Date of the flight arrival."
+        tests:
+          - not_null
+
+      - name: flight_number
+        description: "Flight number assigned by the carrier."
+        tests:
+          - not_null
+
+      - name: tail_number
+        description: "Aircraft tail number identifier."
+
+      - name: origin_airport
+        description: "Three-letter code for the departure airport."
+        tests:
+          - not_null
+
+      - name: scheduled_arrival_time
+        description: "Scheduled arrival timestamp."
+        tests:
+          - not_null
+
+      - name: scheduled_elapsed_minutes
+        description: "Scheduled flight duration in minutes."
+
+      - name: tgt_arrival_delay_minutes
+        description: "Actual arrival delay in minutes (target variable for ML)."

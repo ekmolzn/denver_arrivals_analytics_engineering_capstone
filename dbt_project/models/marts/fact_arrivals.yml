@@ -1,0 +1,63 @@
+version: 2
+
+models:
+  - name: fact_arrivals
+    description: >
+      Fact table containing flight arrival events with delay measurements.
+      Primary table for analyzing flight delays and on-time performance.
+
+    columns:
+      - name: arrival_id
+        description: "Unique identifier for each arrival record (primary key)."
+        tests:
+          - not_null
+          - unique
+
+      - name: flight_info_key
+        description: "Foreign key to dim_flight_info."
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_flight_info')
+              field: flight_info_key
+
+      - name: date_key
+        description: "Foreign key to dim_date."
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_date')
+              field: date_key
+
+      - name: scheduled_arrival_time
+        description: "Scheduled arrival time (HH:MM format)."
+        tests:
+          - not_null
+      
+      - name: temperature_celsius
+        description: "Temperature in Celsius at scheduled arrival hour (from Denver weather data)."
+
+      - name: precipitation_mm
+        description: "Precipitation in millimeters at scheduled arrival hour."
+
+      - name: wind_speed_kmh
+        description: "Wind speed in km/h at scheduled arrival hour."
+
+      - name: snowfall_cm
+        description: "Snowfall in centimeters at scheduled arrival hour."
+
+      - name: scheduled_elapsed_minutes
+        description: "Scheduled flight duration in minutes."
+
+      - name: tgt_arrival_delay_minutes
+        description: "Actual arrival delay in minutes (target variable for ML). Negative values indicate early arrival."
+        tests:
+        - not_null
+
+      - name: is_late
+        description: "Binary flag indicating if flight was delayed 15+ minutes (1=late, 0=on-time)."
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [0, 1]

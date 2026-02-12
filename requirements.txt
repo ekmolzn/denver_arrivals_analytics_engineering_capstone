@@ -1,0 +1,21 @@
+# Astro Runtime includes the following pre-installed providers packages: https://docs.astronomer.io/astro/runtime-image-architecture#provider-packages
+
+#apache-airflow-providers-trino==5.7.0
+
+apache-airflow-providers-snowflake
+apache-airflow-providers-amazon
+boto3
+python-dotenv
+requests
+astronomer-cosmos
+pyiceberg
+pyiceberg_core
+pyarrow>=17.0.0
+pandas==2.2.3
+#snowflake-snowpark-python==1.20.0 this is having compatibility issues
+snowflake-snowpark-python #>=1.22.0 #trying this to troubleshoot setuptools issue
+lightgbm==4.5.0
+scikit-learn==1.5.2
+cryptography
+dbt-snowflake
+setuptools

@@ -1,0 +1,9 @@
+version: 2
+
+sources:
+  - name: nzlomke70593
+    database: dataexpert_student
+    schema: nzlomke70593
+    tables:
+      - name: raw_arrivals
+      - name: raw_weather

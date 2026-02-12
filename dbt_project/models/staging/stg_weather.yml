@@ -1,0 +1,26 @@
+version: 2
+
+models:
+  - name: stg_weather
+    description: >
+      Staging model for Denver airport hourly weather data from Open-Meteo API.
+      Contains temperature, precipitation, wind, and snowfall measurements.
+
+    columns:
+      - name: weather_timestamp
+        description: "Hourly timestamp for weather observation (MST/MDT timezone)."
+        tests:
+          - not_null
+          - unique
+
+      - name: temperature_celsius
+        description: "Temperature at 2 meters above ground in Celsius."
+
+      - name: precipitation_mm
+        description: "Total precipitation in millimeters for the hour."
+
+      - name: wind_speed_kmh
+        description: "Wind speed at 10 meters above ground in km/h."
+
+      - name: snowfall_cm
+        description: "Snowfall in centimeters for the hour."

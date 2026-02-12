@@ -1,0 +1,39 @@
+version: 2
+
+models:
+  - name: dim_date
+    description: >
+      Date dimension table with calendar attributes and holiday flags.
+      Used for time-based analysis of flight delays.
+
+    columns:
+      - name: date_key
+        description: "Date identifier (primary key)."
+        tests:
+          - not_null
+          - unique
+
+      - name: year
+        description: "Year extracted from date."
+        tests:
+          - not_null
+
+      - name: month
+        description: "Month number (1-12)."
+        tests:
+          - not_null
+
+      - name: day_of_week
+        description: "Day of week (0=Sunday, 6=Saturday in Snowflake)."
+        tests:
+          - not_null
+
+      - name: is_holiday
+        description: "Flag indicating if date falls within a holiday travel period (1=yes, 0=no)."
+        tests:
+          - not_null
+          - accepted_values:
+              values: [0, 1]
+
+      - name: holiday_period
+        description: "Name of holiday period if applicable (e.g., 'Christmas 2023'), NULL otherwise."
